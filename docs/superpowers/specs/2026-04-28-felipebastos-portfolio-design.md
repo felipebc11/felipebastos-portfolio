@@ -4,7 +4,9 @@ Date: 2026-04-28
 
 ## Goal
 
-Create a new repository named `felipebastos-portfolio` for Felipe Bastos's personal career portfolio. The site will present career information, selected portfolio cases, contact links, social links, and a final recommendations section. The first version targets recruiters and hiring managers, with a concise homepage and enough technical credibility for engineering reviewers.
+Create a new repository named `felipebastos-portfolio` for Felipe Bastos's personal career portfolio. The repository has been initialized to hold this design spec; implementation will scaffold the Next.js app directly in this existing repository root, not in a nested or separate repo.
+
+The site will present career information, selected portfolio cases, contact links, social links, and a final recommendations section. The first version targets recruiters and hiring managers, with a concise homepage and enough technical credibility for engineering reviewers.
 
 ## Audience
 
@@ -80,11 +82,12 @@ This section shows concise proof points:
 
 ### Portfolio Cases
 
-V1 features four selected cases.
+V1 features four selected cases in this order.
 
 #### PayPal / Taller
 
 - Role: Senior Software Engineer.
+- Period: September 2025 - Present.
 - Industry: global digital payments.
 - Focus: GraphQL supergraph, Apollo Federation, platform collaboration, high availability.
 - Technologies: Node.js, TypeScript, GraphQL, Apollo Federation, Express, Microservices, Playwright, Jest, AI-driven development tools.
@@ -93,6 +96,7 @@ V1 features four selected cases.
 #### Natura &Co Credit Card Services
 
 - Role: Senior Full Stack Software Engineer / technical leadership.
+- Period: March 2024 - December 2025.
 - Industry: financial services / credit card services.
 - Focus: AWS event-driven microservices, credit card services for individuals and businesses, performance, reliability, mentoring.
 - Proof points: 10x core API response-time improvement, near-zero error rate across critical services, service playbook, junior developer mentoring.
@@ -102,6 +106,7 @@ V1 features four selected cases.
 #### Dasa Healthcare Platform
 
 - Role: Senior Software Engineer.
+- Period: March 2022 - January 2024.
 - Industry: healthcare.
 - Focus: backend leadership for critical health services, event-driven microservices, AKS deployments, CI/CD automation.
 - Technologies: Node.js, TypeScript, Kafka, Docker, Kubernetes, Azure Kubernetes Service, Jenkins, React.
@@ -110,6 +115,7 @@ V1 features four selected cases.
 #### Vizir / Natura Enterprise Systems
 
 - Role: Senior Back End Engineer.
+- Period: May 2021 - March 2022.
 - Industry: enterprise cosmetics / internal business platforms.
 - Focus: scalable backend services, clean architecture, DDD, React UIs, test suites, internal users across Latin America and Europe.
 - Technologies: Node.js, TypeScript, React, Inversify, Jest, Clean Architecture, Domain-Driven Design.
@@ -131,7 +137,7 @@ Use direct links only:
 
 ## Architecture
 
-Use Next.js with the App Router and TypeScript.
+Use Next.js with the App Router and TypeScript. The app should be scaffolded directly into the existing `felipebastos-portfolio` repository root.
 
 Proposed structure:
 
@@ -189,6 +195,8 @@ Portfolio cases should include:
 - `highlights`
 - optional `url`
 - optional `accessLabel`
+
+The `period` field is required and should be displayed on each case card.
 
 If `url` is missing, the UI should render `accessLabel` such as "Internal enterprise platform" or "Global platform project" instead of a broken or misleading link.
 
