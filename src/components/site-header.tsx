@@ -31,7 +31,7 @@ export function SiteHeader() {
               key={link.label}
               aria-label={link.label}
               target={link.external ? "_blank" : undefined}
-              rel={link.external ? "noreferrer" : undefined}
+              rel={link.external ? "noopener noreferrer" : undefined}
             >
               <Icon aria-hidden="true" size={18} strokeWidth={1.8} />
             </a>

@@ -27,4 +27,61 @@ describe("Home", () => {
         ),
     ).toBe(true);
   });
+
+  it("renders accessible header navigation and actions", () => {
+    render(<Home />);
+
+    expect(
+      screen.getByRole("link", { name: "Felipe Bastos home" }),
+    ).toHaveAttribute("href", "#top");
+
+    expect(screen.getByRole("link", { name: "Cases" })).toHaveAttribute(
+      "href",
+      "#cases",
+    );
+    expect(screen.getByRole("link", { name: "Contact" })).toHaveAttribute(
+      "href",
+      "#contact",
+    );
+
+    expect(
+      screen.getByRole("button", { name: /switch to/i }),
+    ).toBeInTheDocument();
+
+    expect(
+      screen
+        .getAllByRole("link", { name: "Email" })
+        .some(
+          (link) =>
+            link.getAttribute("href") === "mailto:felipe.cbastos.dev@gmail.com",
+        ),
+    ).toBe(true);
+
+    expect(
+      screen
+        .getAllByRole("link", { name: "LinkedIn" })
+        .some(
+          (link) =>
+            link.getAttribute("href") ===
+            "https://www.linkedin.com/in/felipe-bastos-b06795166/",
+        ),
+    ).toBe(true);
+    expect(
+      screen
+        .getAllByRole("link", { name: "GitHub" })
+        .some((link) => link.getAttribute("href") === "https://github.com/felipebc11"),
+    ).toBe(true);
+
+    const linkedInLinks = screen.getAllByRole("link", { name: /linkedin/i });
+    const gitHubLinks = screen.getAllByRole("link", { name: /github/i });
+
+    expect(linkedInLinks.length).toBeGreaterThan(0);
+    expect(gitHubLinks.length).toBeGreaterThan(0);
+
+    for (const link of [...linkedInLinks, ...gitHubLinks]) {
+      expect(link).toHaveAttribute("target", "_blank");
+      expect(link).toHaveAttribute("rel", expect.stringContaining("noopener"));
+      expect(link).toHaveAttribute("rel", expect.stringContaining("noreferrer"));
+    }
+  });
 });

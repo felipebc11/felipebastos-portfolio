@@ -238,7 +238,10 @@ a {
   }
 
   .site-nav {
-    display: none;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    flex-wrap: wrap;
+    gap: 0.85rem;
   }
 
   .header-actions {

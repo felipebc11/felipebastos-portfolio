@@ -20,7 +20,7 @@ export function Hero({ profile, links }: HeroProps) {
             href={link.href}
             key={link.label}
             target={link.external ? "_blank" : undefined}
-            rel={link.external ? "noreferrer" : undefined}
+            rel={link.external ? "noopener noreferrer" : undefined}
           >
             {link.label}
             <ArrowUpRight aria-hidden="true" size={16} />
