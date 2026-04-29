@@ -12,3 +12,18 @@ export function isTheme(value: unknown): value is Theme {
 export function getNextTheme(current: ResolvedTheme): ResolvedTheme {
   return current === "dark" ? "light" : "dark";
 }
+
+export function resolveThemePreference(
+  storedTheme: unknown,
+  prefersDark: () => boolean,
+): ResolvedTheme {
+  if (storedTheme === "light" || storedTheme === "dark") {
+    return storedTheme;
+  }
+
+  try {
+    return prefersDark() ? "dark" : "light";
+  } catch {
+    return "light";
+  }
+}

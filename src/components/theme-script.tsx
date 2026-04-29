@@ -3,7 +3,19 @@ import { THEME_STORAGE_KEY } from "@/lib/theme";
 const code = `
 (function() {
   function prefersDark() {
-    return typeof window.matchMedia === "function" && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    try {
+      return typeof window.matchMedia === "function" && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    } catch (error) {
+      return false;
+    }
+  }
+
+  function resolveTheme(stored) {
+    if (stored === "light" || stored === "dark") {
+      return stored;
+    }
+
+    return prefersDark() ? "dark" : "light";
   }
 
   function applyTheme(theme) {
@@ -13,9 +25,9 @@ const code = `
 
   try {
     var stored = window.localStorage.getItem("${THEME_STORAGE_KEY}");
-    applyTheme(stored === "light" || stored === "dark" ? stored : (prefersDark() ? "dark" : "light"));
+    applyTheme(resolveTheme(stored));
   } catch (error) {
-    applyTheme(prefersDark() ? "dark" : "light");
+    applyTheme(resolveTheme());
   }
 })();
 `;

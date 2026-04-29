@@ -1,25 +1,40 @@
 "use client";
 
 import { Moon, Sun } from "lucide-react";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 
-import { getNextTheme, THEME_STORAGE_KEY, type ResolvedTheme } from "@/lib/theme";
+import {
+  getNextTheme,
+  resolveThemePreference,
+  THEME_STORAGE_KEY,
+  type ResolvedTheme,
+} from "@/lib/theme";
+
+const serverTheme: ResolvedTheme = "dark";
+const subscribe = () => () => undefined;
+
+function readStoredTheme(): string | null {
+  try {
+    return window.localStorage.getItem(THEME_STORAGE_KEY);
+  } catch {
+    // Storage can be unavailable in strict privacy modes.
+    return null;
+  }
+}
+
+function prefersDark() {
+  return (
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-color-scheme: dark)").matches
+  );
+}
 
 function resolveTheme(): ResolvedTheme {
   if (typeof window === "undefined") {
-    return "dark";
+    return serverTheme;
   }
 
-  try {
-    const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
-    if (stored === "light" || stored === "dark") {
-      return stored;
-    }
-  } catch {
-    // Storage can be unavailable in strict privacy modes.
-  }
-
-  return window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  return resolveThemePreference(readStoredTheme(), prefersDark);
 }
 
 function applyTheme(theme: ResolvedTheme) {
@@ -28,11 +43,13 @@ function applyTheme(theme: ResolvedTheme) {
 }
 
 export function ThemeToggle() {
-  const [theme, setTheme] = useState<ResolvedTheme>(resolveTheme);
+  const resolvedTheme = useSyncExternalStore(subscribe, resolveTheme, () => serverTheme);
+  const [selectedTheme, setSelectedTheme] = useState<ResolvedTheme | null>(null);
+  const theme = selectedTheme ?? resolvedTheme;
 
   function toggleTheme() {
     const nextTheme = getNextTheme(theme);
-    setTheme(nextTheme);
+    setSelectedTheme(nextTheme);
     applyTheme(nextTheme);
 
     try {
