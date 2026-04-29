@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
+import { siteMetadata } from "@/lib/seo";
 import "./globals.css";
 
-export const metadata: Metadata = {
-  title: "Felipe Bastos",
-  description: "Senior backend engineer building resilient cloud systems.",
-};
+export const metadata: Metadata = siteMetadata;
 
 export default function RootLayout({
   children,
