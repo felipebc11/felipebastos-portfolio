@@ -231,6 +231,138 @@ a {
   padding: 0.4rem 0.65rem;
 }
 
+.case-list {
+  display: grid;
+  gap: 2rem;
+}
+
+.case-card {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  gap: clamp(1rem, 4vw, 3rem);
+  padding: 2rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.case-index,
+.case-meta,
+.access-label {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.case-index {
+  font-weight: 700;
+}
+
+.case-meta {
+  margin: 0 0 0.75rem;
+}
+
+.case-content {
+  min-width: 0;
+}
+
+.case-content h3 {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: clamp(1.6rem, 3vw, 2.7rem);
+  line-height: 1.05;
+}
+
+.case-content h3 span {
+  display: block;
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.case-content p {
+  max-width: 780px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.case-highlights {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 760px;
+  margin: 1.25rem 0;
+  padding-left: 1.2rem;
+  color: var(--foreground);
+}
+
+.tech-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 1.25rem 0;
+  list-style: none;
+}
+
+.tech-list li,
+.access-label,
+.empty-state {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.45rem 0.7rem;
+}
+
+.tech-list li,
+.access-label {
+  color: var(--muted);
+}
+
+.access-label {
+  display: inline-flex;
+  margin: 0;
+}
+
+.empty-state {
+  display: inline-flex;
+  color: var(--muted);
+}
+
+.empty-state p {
+  margin: 0;
+}
+
+.contact-section {
+  min-height: 60svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.contact-section__content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: end;
+}
+
+.contact-section h2 {
+  max-width: 12ch;
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: clamp(3rem, 10vw, 7rem);
+  line-height: 0.98;
+}
+
+.contact-section p:not(.eyebrow) {
+  color: var(--muted);
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: flex-end;
+}
+
 @media (max-width: 760px) {
   .site-header {
     grid-template-columns: minmax(0, 1fr) auto;
@@ -260,6 +392,15 @@ a {
   .metrics-grid,
   .skill-grid {
     grid-template-columns: 1fr;
+  }
+
+  .case-card,
+  .contact-section__content {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-links {
+    justify-content: flex-start;
   }
 }
 

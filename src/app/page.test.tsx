@@ -28,6 +28,22 @@ describe("Home", () => {
     ).toBe(true);
   });
 
+  it("renders cases, recommendations, and contact sections", () => {
+    render(<Home />);
+
+    expect(
+      screen.getByRole("heading", { name: /selected work/i }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("PayPal Platform")).toBeInTheDocument();
+    expect(screen.getByText("Credit Card Services")).toBeInTheDocument();
+    expect(screen.getByText("Coming soon")).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", {
+        name: /let's build resilient systems/i,
+      }),
+    ).toBeInTheDocument();
+  });
+
   it("renders accessible header navigation and actions", () => {
     render(<Home />);
 
